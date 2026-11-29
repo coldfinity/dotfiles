@@ -12,12 +12,14 @@ config.color_scheme = "Mono Theme (terminal.sexy)"
 
 --config.font = wezterm.font("Maple Mono")
 -- config.font = wezterm.font("JetBrainsMono Nerd Font")
-config.font = wezterm.font("Iosevka Nerd Font")
+-- config.font = wezterm.font("Iosevka Nerd Font")
+config.font = wezterm.font("Kode Mono")
 --config.font = wezterm.font("Fira Code")
 -- config.font = wezterm.font("SF Mono")
 
-config.font_size = 20
--- config.line_height = 1
+config.font_size = 18
+-- config.line_height = 1.2
+config.harfbuzz_features = { "calt=0", "clig=0", "liga=0" }
 
 config.default_cursor_style = "BlinkingBlock"
 config.cursor_blink_rate = 600
