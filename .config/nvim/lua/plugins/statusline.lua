@@ -35,22 +35,17 @@ lualine.setup({
 		theme = "auto",
 		icons_enabled = true,
 		globalstatus = true,
-		component_separators = { left = "|", right = "|" },
-		section_separators = { left = "|", right = "|" },
+		component_separators = "",
+		section_separators = "",
 	},
 	sections = {
-		lualine_a = {
-			"mode",
-		},
+		lualine_a = {},
 		lualine_b = {
 			"branch",
-			"diff",
 			{
 				"diagnostics",
 				sources = { "nvim_diagnostic" },
 			},
-		},
-		lualine_c = {
 			{
 				function()
 					return tmux_session
@@ -58,35 +53,17 @@ lualine.setup({
 				cond = function()
 					return tmux_session ~= ""
 				end,
-				icon = "",
-			},
-			{
-				"filename",
-				path = 1,
 			},
 		},
+		lualine_c = {},
 		lualine_x = {
-			--"fileformat",
 			"filetype",
-			{
-				function()
-					local clients = vim.lsp.get_clients({ bufnr = 0 })
-					if #clients == 0 then
-						return ""
-					end
-					local names = {}
-					for _, c in ipairs(clients) do
-						table.insert(names, c.name)
-					end
-					return " " .. table.concat(names, ", ")
-				end,
-			},
 		},
 		lualine_y = {
-			"progress",
+			"location",
 		},
 		lualine_z = {
-			"location",
+			{ "mode", separator = { left = "", right = "" } },
 		},
 	},
 	inactive_sections = {
@@ -98,25 +75,50 @@ lualine.setup({
 		lualine_z = { "location" },
 	},
 })
+
+vim.opt.mousemoveevent = true
 require("bufferline").setup({
+	highlights = function(defaults)
+		-- Keep the colorscheme's selected-tab colors while adding its underline.
+		local generate_name = require("bufferline.highlights").generate_name
+		local overrides = {}
+		for name, highlight in pairs(defaults.highlights) do
+			if highlight.underline then
+				local theme = vim.api.nvim_get_hl(0, { name = generate_name(name), link = false, create = false })
+				if next(theme) then
+					overrides[name] = {
+						fg = theme.fg,
+						bg = theme.bg or "NONE",
+						bold = theme.bold or false,
+						italic = theme.italic or false,
+						underline = true,
+						default = false,
+					}
+				end
+			end
+		end
+		return overrides
+	end,
 	options = {
 		mode = "buffers",
 		themable = true,
 		numbers = "none",
+		tab_size = 0,
+		indicator = { style = "underline" },
 		diagnostics = "nvim_lsp",
-		diagnostics_indicator = function(count, level)
-			local icon = level:match("error") and " " or " "
-			return " " .. icon .. count
-		end,
+		diagnostics_indicator = tostring,
 		hover = {
 			enabled = true,
 			delay = 200,
 			reveal = { "close" },
 		},
-		separator_style = "thin",
+		separator_style = { " ", " " },
+		offsets = {
+			{ filetype = "neo-tree", text = "Explorer", highlight = "NeoTreeNormal", text_align = "left", padding = 1 },
+		},
 		always_show_bufferline = true,
 		enforce_regular_tabs = false,
-		show_close_icon = true,
+		show_close_icon = false,
 		show_buffer_close_icons = true,
 		close_command = "bdelete %d",
 		left_mouse_command = "buffer %d",

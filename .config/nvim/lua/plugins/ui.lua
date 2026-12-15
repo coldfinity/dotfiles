@@ -23,7 +23,6 @@ require("which-key").setup({
 		{ "<leader>x", group = "diagnostics" },
 		{ "<leader>p", group = "plugins & pdf" },
 		{ "<leader>a", group = "claude" },
-		{ "<leader>t", group = "todo" },
 		{ "<leader>n", group = "docstrings" },
 	},
 })

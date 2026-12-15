@@ -6,6 +6,9 @@ vim.pack.add({
 	-- file explorer
 	"https://github.com/nvim-tree/nvim-web-devicons",
 	"https://github.com/stevearc/oil.nvim",
+	{ src = "https://github.com/nvim-neo-tree/neo-tree.nvim", version = "v3.x" },
+	-- editor breadcrumbs
+	"https://github.com/Bekaboo/dropbar.nvim",
 	-- jumping
 	"https://github.com/folke/flash.nvim",
 	"https://github.com/ThePrimeagen/harpoon",
@@ -79,11 +82,60 @@ local function toggle_oil()
 end
 
 map("n", "-", "<cmd>Oil<cr>", "Open parent dir (oil)")
-map("n", "<leader>e", toggle_oil, "Toggle Oil")
 map("n", "<leader>-", toggle_oil, "Toggle Oil")
 map("n", "<leader>E", function()
 	oil.open(vim.fn.getcwd())
 end, "Open working directory in Oil")
+
+-- ── neo-tree ─────────────────────────────────────────────────
+require("neo-tree").setup({
+	source_selector = {
+		winbar = true,
+		padding = 1,
+		content_layout = "center",
+		separator = "",
+		sources = {
+			{ source = "filesystem", display_name = "Files" },
+			{ source = "buffers", display_name = "Buffers" },
+			{ source = "git_status", display_name = "Git" },
+		},
+	},
+	filesystem = {
+		hijack_netrw_behavior = "disabled",
+		follow_current_file = { enabled = true },
+	},
+	window = { width = 32 },
+})
+map("n", "<leader>e", "<cmd>Neotree toggle source=last<cr>", "Toggle project sidebar")
+
+-- ── dropbar ──────────────────────────────────────────────────
+require("dropbar").setup({
+	bar = {
+		padding = { left = 2, right = 2 },
+		enable = function(buf, win)
+			local path = vim.api.nvim_buf_get_name(buf)
+			local window = vim.wo[win]
+			if
+				path == ""
+				or path:match("^%a[%w+.-]*://")
+				or vim.bo[buf].buftype ~= ""
+				or vim.fn.win_gettype(win) ~= ""
+			then
+				-- A window can keep its old bar when it switches to Oil or another tool.
+				if window.winbar == "%{%v:lua.dropbar()%}" then
+					window.winbar = ""
+				end
+				return false
+			end
+			-- Use path breadcrumbs even when the buffer has no symbol provider.
+			local stat = vim.uv.fs_stat(path)
+			return window.winbar == "" and (not stat or stat.size <= 1024 * 1024)
+		end,
+	},
+})
+map("n", "<leader>;", function()
+	require("dropbar.api").pick()
+end, "Pick breadcrumb")
 
 -- ── flash ────────────────────────────────────────────────────
 require("flash").setup()

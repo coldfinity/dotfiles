@@ -32,7 +32,11 @@ map("t", "<C-h>", "<C-\\><C-n><C-w>h")
 map("t", "<C-j>", "<C-\\><C-n><C-w>j")
 map("t", "<C-k>", "<C-\\><C-n><C-w>k")
 map("t", "<C-l>", "<C-\\><C-n><C-w>l")
--- split buffers
+-- Open a file in a split. Leave the command line open for filename completion.
+vim.keymap.set("n", "<leader>sl", ":vsplit ", { desc = "Open file to the right" })
+vim.keymap.set("n", "<leader>sj", ":split ", { desc = "Open file below" })
+
+-- terminal splits
 map("n", "<leader>sv", "<cmd>2ToggleTerm direction=vertical size=80<cr>", "Terminal (vertical split)")
 map("n", "<leader>sh", "<cmd>1ToggleTerm direction=horizontal size=15<cr>", "Terminal (horizontal split)")
 

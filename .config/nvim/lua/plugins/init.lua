@@ -7,6 +7,11 @@
 -- a whole group.
 -- ─────────────────────────────────────────────────────────────
 
+-- Bufferline, Plenary, and ToggleTerm still call the old name.
+if vim.nonnil then
+	vim.F.if_nil = vim.nonnil
+end
+
 local modules = {
 	"mason", -- first: prepends mason's bin dir to PATH for core/lsp.lua
 	"treesitter",
