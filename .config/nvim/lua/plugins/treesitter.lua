@@ -10,6 +10,7 @@ require("nvim-treesitter").install({
 	"vim",
 	"vimdoc",
 	"python",
+	"java",
 	"typst",
 	"latex",
 	"c",
