@@ -1,13 +1,15 @@
 # Theme
+theme = Tenebris
 # theme = Rose Pine
-theme = Black Metal
+# theme = Black Metal
 # theme = Black Metal (Venom)
 
 command = zsh
 
 # Font
-font-family = Iosevka Nerd Font
-font-size = 20
+# font-family = Iosevka Nerd Font
+font-family = VictorMono Nerd Font
+font-size = 18
 font-thicken = false
 
 adjust-cell-height = 20%
@@ -21,8 +23,8 @@ window-padding-x = 10
 window-padding-y = 10
 
 # Window
-background-opacity = 0.8
-background-blur-radius = 80
+# background-opacity = 0.8
+# background-blur-radius = 80
 
 # Scrollback
 scrollback-limit = 10000

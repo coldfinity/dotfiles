@@ -1,0 +1,24 @@
+# Tenebris Dark — coldfinity/tenebris.nvim
+background = #0c0c0c
+foreground = #c8c8c8
+cursor-color = #c8c8c8
+cursor-text = #0c0c0c
+selection-background = #202020
+selection-foreground = #c8c8c8
+
+palette = 0=#070707
+palette = 1=#e07878
+palette = 2=#88b894
+palette = 3=#c8b87a
+palette = 4=#80b8c8
+palette = 5=#ae98b8
+palette = 6=#80b8c8
+palette = 7=#c8c8c8
+palette = 8=#484848
+palette = 9=#e07878
+palette = 10=#88b894
+palette = 11=#c8b87a
+palette = 12=#80b8c8
+palette = 13=#ae98b8
+palette = 14=#80b8c8
+palette = 15=#ebebeb

@@ -9,9 +9,9 @@ config.color_scheme = "Mono Theme (terminal.sexy)"
 -- config.font = wezterm.font("Geist Mono")
 --config.font = wezterm.font("Maple Mono")
 -- config.font = wezterm.font("JetBrainsMono Nerd Font")
-config.font = wezterm.font("Iosevka Nerd Font")
+-- config.font = wezterm.font("Iosevka Nerd Font")
 --config.font = wezterm.font("Fira Code")
--- config.font = wezterm.font("SF Mono")
+config.font = wezterm.font("VictorMono Nerd Font")
 
 config.font_size = 18
 config.line_height = 1.1
