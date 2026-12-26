@@ -93,7 +93,7 @@ require("neo-tree").setup({
 		winbar = true,
 		padding = 1,
 		content_layout = "center",
-		separator = "",
+		separator = { left = "", right = "" },
 		sources = {
 			{ source = "filesystem", display_name = "Files" },
 			{ source = "buffers", display_name = "Buffers" },
