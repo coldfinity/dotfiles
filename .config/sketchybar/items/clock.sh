@@ -1,19 +1,13 @@
 #!/bin/bash
-#
-# Replaces items/calendar.sh, which rendered `Wed 06 Aug 02:30 PM` with a
-# calendar glyph. Now Chinese and glyphless, matching waybar's clock — see
-# plugins/clock.sh for the format.
-#
-# TEXT, not GREY. In the framed design this was deliberately dimmed so the
-# longest run of text on the bar didn't read as highlighted; with no frames
-# and a low bar tint it needs the weight back to stay legible.
-
+# The clock toggles extra status details without opening a separate window.
 sketchybar --add item clock right \
-  --set clock \
-  icon.drawing=off \
-  label.color=$TEXT \
-  label.padding_left=8 \
-  label.padding_right=4 \
-  update_freq=10 \
-  script="$PLUGIN_DIR/clock.sh" \
-  --subscribe clock system_woke
+  --set clock icon.drawing=off label.color="$TEXT" label.font="Geist Mono:Medium:15.0" \
+  label.padding_left=14 label.padding_right=0 update_freq=5 \
+  script="$PLUGIN_DIR/clock.sh" click_script="$PLUGIN_DIR/clock.sh toggle" \
+  --subscribe clock system_woke \
+  --add item calendar_date right \
+  --set calendar_date drawing=off icon.drawing=off label.color="$GREY" \
+  label.font="$FONT_TEXT" label.padding_left=10 click_script="$PLUGIN_DIR/clock.sh toggle" \
+  --add item time_divider right \
+  --set time_divider icon.drawing=off label.drawing=off width=1 padding_left=0 \
+  background.drawing=on background.height=14 background.color=0x36ffffff

@@ -23,13 +23,13 @@ if ! command -v blueutil >/dev/null 2>&1; then
 fi
 
 if [ "$(blueutil -p)" != "1" ]; then
-  sketchybar --set "$NAME" drawing=on icon=󰂲 icon.color=$DIM
+  sketchybar --set "$NAME" icon=󰂲 icon.color=$DIM
   exit 0
 fi
 
 # Connected is the state worth signalling; on-but-idle is the resting state.
 if blueutil --paired --format json 2>/dev/null | jq -e 'any(.[]; .connected)' >/dev/null 2>&1; then
-  sketchybar --set "$NAME" drawing=on icon=󰂯 icon.color=$ACCENT
+  sketchybar --set "$NAME" icon=󰂯 icon.color=$ACCENT
 else
-  sketchybar --set "$NAME" drawing=on icon=󰂯 icon.color=$GREY
+  sketchybar --set "$NAME" icon=󰂯 icon.color=$GREY
 fi

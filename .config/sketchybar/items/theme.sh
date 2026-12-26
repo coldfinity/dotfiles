@@ -1,40 +1,15 @@
 #!/bin/bash
-# Apply the visual layout after creating items; event scripts own live values.
-panel() {
-  local name="$1"
-  shift
-  sketchybar --add bracket "$name" "$@" \
-    --set "$name" background.drawing=on background.color=$SURFACE \
-    background.border_color=$SURFACE_BORDER background.border_width=1 \
-    background.height=32 background.corner_radius=10
-}
-
-sketchybar --set apple icon.color=$ACCENT icon.font="SF Pro:Medium:19.0" \
-  icon.padding_left=12 icon.padding_right=12
-for sid in "${WS_IDS[@]}"; do
-  sketchybar --set space.$sid icon.padding_left=9 icon.padding_right=9 \
-    background.height=24 background.corner_radius=7 background.color=$ACCENT
-done
-sketchybar --set window_title label.padding_left=12 label.padding_right=12 \
-  label.color=$TEXT padding_left=0
-panel navigation apple '/space\..*/'
-panel application window_title
-
-# Icon and label padding is internal; gap items separate the panels.
-sketchybar --set clock label.padding_left=12 label.padding_right=12 \
-  label.font="SF Pro:Semibold:13.0" label.color=$ACCENT padding_left=0
-panel date_time clock
-sketchybar --set battery icon.padding_left=12 label.padding_right=12 padding_left=0
-sketchybar --set input_source label.padding_left=10 label.padding_right=0 \
-  --set volume icon.padding_left=10 icon.padding_right=4 \
-  --set bluetooth icon.padding_left=10 icon.padding_right=0 \
-  --set network icon.padding_left=12 icon.padding_right=4 padding_left=0
-panel controls network bluetooth volume input_source battery
-sketchybar --set cpu icon.padding_left=12 padding_left=0 \
-  --set ram icon.padding_left=12 \
-  --set gpu icon.padding_left=12 label.padding_right=12
-panel resources cpu ram gpu
-# Media can disappear, so give the item itself its surface.
-sketchybar --set media padding_left=8 icon.padding_left=12 label.padding_right=12 \
-  background.drawing=on background.color=$PILL_FILL background.height=32 \
-  background.corner_radius=10 background.border_width=1 background.border_color=$PILL_BORDER
+# Keep the audio slot stable as the number of sound waves changes.
+symbol="SF Pro:Medium:15.0"
+sketchybar --set apple icon.color="$TEXT" icon.font="SF Pro:Medium:19.0" icon.padding_right=8 \
+  --set input_source label.font="$FONT_MONO" label.padding_left=6 label.padding_right=6 \
+    background.drawing=on background.height=21 background.corner_radius=5 \
+    background.color=0x19ffffff background.border_width=1 background.border_color=0x18ffffff \
+  --set network icon.font="$symbol" icon.padding_left=14 icon.padding_right=0 \
+    label.padding_left=5 label.drawing=off click_script="open 'x-apple.systempreferences:com.apple.Network-Settings.extension'" \
+  --set bluetooth drawing=off icon.padding_left=12 \
+  --set volume icon.font="$symbol" icon.width=22 icon.align=center padding_left=12 \
+    icon.padding_left=0 icon.padding_right=0 label.padding_left=4 label.drawing=off \
+    click_script="open 'x-apple.systempreferences:com.apple.Sound-Settings.extension'" \
+  --set battery icon.font="SF Pro:Medium:16.0" icon.padding_left=12 icon.padding_right=5 \
+    label.padding_right=14 click_script="open 'x-apple.systempreferences:com.apple.Battery-Settings.extension'"

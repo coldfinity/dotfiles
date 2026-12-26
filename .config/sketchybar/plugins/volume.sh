@@ -7,7 +7,7 @@
 # keeps a reading here at all times, and a level you can see is what tells
 # you what unmuting will get you.
 #
-# 󰕾 U+F057E audible, 󰖁 U+F0581 muted.
+# 􀊩 U+F057E audible, 􀊣 U+F0581 muted.
 
 source "$CONFIG_DIR/colors.sh"
 
@@ -29,9 +29,11 @@ case "$VOLUME" in
 esac
 
 if [ "$MUTED" = "true" ] || [ "$VOLUME" -eq 0 ]; then
-  sketchybar --set "$NAME" icon=󰖁 icon.color=$DIM \
-    label="$VOLUME" label.color=$DIM
+  sketchybar --set "$NAME" icon=􀊣 icon.color=$DIM \
+    label="$VOLUME%" label.color=$DIM
 else
-  sketchybar --set "$NAME" icon=󰕾 icon.color=$GREY \
-    label="$VOLUME" label.color=$TEXT
+  ICON=􀊩
+  if (( VOLUME < 34 )); then ICON=􀊥; elif (( VOLUME < 67 )); then ICON=􀊧; fi
+  sketchybar --set "$NAME" icon="$ICON" icon.color=$TEXT \
+    label="$VOLUME%" label.color=$TEXT
 fi

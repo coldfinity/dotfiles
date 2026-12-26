@@ -37,7 +37,7 @@ case "$SELECTED" in
   *inputmethod.Kotoeri*) LABEL="日"; COLOR=$ACCENT ;;
   *inputmethod.Korean*) LABEL="한"; COLOR=$ACCENT ;;
   *'"KeyboardLayout Name" = ABC;'*|*'"KeyboardLayout Name" = U.S.;'*|*'"KeyboardLayout Name" = British;'*)
-    LABEL="EN"; COLOR=$TEXT ;;
+    LABEL="EN"; COLOR=$GREY ;;
   *) LABEL="⌨"; COLOR=$GREY ;;
 esac
 sketchybar --set "$NAME" label="$LABEL" label.color=$COLOR
