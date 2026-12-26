@@ -22,16 +22,13 @@ map("v", "K", ":m '<-2<cr>gv=gv")
 map("x", "<leader>p", '"_dP', "Paste without yanking")
 
 -- splits
--- move in buffers
-map("n", "<C-h>", "<C-w>h")
-map("n", "<C-j>", "<C-w>j")
-map("n", "<C-k>", "<C-w>k")
-map("n", "<C-l>", "<C-w>l")
--- move in claude code
-map("t", "<C-h>", "<C-\\><C-n><C-w>h")
-map("t", "<C-j>", "<C-\\><C-n><C-w>j")
-map("t", "<C-k>", "<C-\\><C-n><C-w>k")
-map("t", "<C-l>", "<C-\\><C-n><C-w>l")
+-- Move through Neovim splits, then across tmux panes at the edge.
+for key, direction in pairs({ h = "Left", j = "Down", k = "Up", l = "Right" }) do
+	local lhs = "<C-" .. key .. ">"
+	local rhs = "<cmd>TmuxNavigate" .. direction .. "<cr>"
+	map("n", lhs, rhs)
+	map("t", lhs, "<C-\\><C-n>" .. rhs)
+end
 -- Open a file in a split. Leave the command line open for filename completion.
 vim.keymap.set("n", "<leader>sl", ":vsplit ", { desc = "Open file to the right" })
 vim.keymap.set("n", "<leader>sj", ":split ", { desc = "Open file below" })

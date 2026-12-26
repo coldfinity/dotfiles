@@ -1,4 +1,6 @@
+vim.g.tmux_navigator_no_mappings = 1 -- Mappings live in core/keymaps.lua.
 vim.pack.add({
+	"https://github.com/christoomey/vim-tmux-navigator",
 	-- fuzzy finder
 	"https://github.com/nvim-telescope/telescope.nvim",
 	"https://github.com/nvim-lua/plenary.nvim",
