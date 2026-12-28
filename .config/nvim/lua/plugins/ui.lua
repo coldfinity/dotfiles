@@ -5,7 +5,7 @@ vim.pack.add({
 	"https://github.com/rcarriga/nvim-notify",
 	"https://github.com/MunifTanjim/nui.nvim",
 	"https://github.com/folke/noice.nvim",
-	"https://github.com/sphamba/smear-cursor.nvim",
+	-- "https://github.com/sphamba/smear-cursor.nvim",
 })
 
 -- ── which-key ────────────────────────────────────────────────
@@ -61,9 +61,9 @@ require("noice").setup({
 })
 
 -- ── smear cursor ─────────────────────────────────────────────
-require("smear_cursor").setup({
-	stiffness = 0.8,
-	trailing_stiffness = 0.5,
-	distance_stop_animating = 0.5,
-	hide_target_hack = false,
-})
+-- require("smear_cursor").setup({
+-- 	stiffness = 0.8,
+-- 	trailing_stiffness = 0.5,
+-- 	distance_stop_animating = 0.5,
+-- 	hide_target_hack = false,
+-- })

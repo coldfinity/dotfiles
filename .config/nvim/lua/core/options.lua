@@ -13,8 +13,8 @@ o.linebreak = true -- break at word boundaries, not mid-word
 o.showmode = false
 
 -- Cursor
-o.guicursor = "" -- block cursor for all modes
-o.guicursor = "a:block-blinkwait1000-blinkon500-blinkoff500"
+o.guicursor = "a:block-blinkon0" -- steady block cursor for all modes
+-- o.guicursor = "a:block-blinkwait1000-blinkon500-blinkoff500"
 
 -- indentation
 o.tabstop = 4

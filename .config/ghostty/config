@@ -14,8 +14,8 @@ font-thicken = false
 adjust-cell-height = 20%
 
 # Cursor
-cursor-style = block
-cursor-style-blink = true
+# cursor-style = block
+# cursor-style-blink = true
 
 # Tabs
 window-padding-x = 10
